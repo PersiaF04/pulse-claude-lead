@@ -50,21 +50,16 @@ export function elapsedMs(state: StandupState, now: number): number {
   return Math.max(0, (state.pausedAt ?? now) - state.startedAt)
 }
 
-export function remainingMs(state: StandupState, now: number): number {
-  return state.budgetMs - elapsedMs(state, now)
-}
+export const remainingMs = (state: StandupState, now: number): number =>
+  state.budgetMs - elapsedMs(state, now)
 
-export function isOvertime(state: StandupState, now: number): boolean {
-  return remainingMs(state, now) < 0
-}
+export const isOvertime = (state: StandupState, now: number): boolean =>
+  remainingMs(state, now) < 0
 
-export function isLast(state: StandupState): boolean {
-  return state.index >= state.order.length - 1
-}
+export const isLast = (state: StandupState): boolean => state.index >= state.order.length - 1
 
-export function progress(state: StandupState): { current: number; total: number } {
-  return { current: state.index + 1, total: state.order.length }
-}
+export const progress = (s: StandupState): { current: number; total: number } =>
+  ({ current: s.index + 1, total: s.order.length })
 
 export function formatClock(ms: number): string {
   const secs = Math.floor(Math.abs(ms) / 1000)
