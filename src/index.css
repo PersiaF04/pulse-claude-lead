@@ -1,1 +1,81 @@
 @import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/public-sans";
+
+/*
+ * Design tokens (utilities: bg-*, text-*, border-*, ring-*, font-*, rounded-*, shadow-*)
+ *  canvas          page background            surface        cards, panels
+ *  surface-raised  popovers, hovered cards    line           borders, dividers (3:1 UI)
+ *  ink             primary text               ink-muted      secondary text
+ *  accent          primary buttons, links     accent-ink     text on accent
+ *  accent-soft     selected / tinted fills    blocker        blocked-state marks
+ *  blocker-ink     text on blocker-soft       blocker-soft   blocker callout fill
+ *  helping         "helping" marks            helping-soft   helping tint fill
+ *  focus           focus ring color           mood-1..5      mood scale, low to high (ink text)
+ *  font-sans body, font-display headings; rounded-card / rounded-control;
+ *  shadow-card / shadow-raised; --ease-entrance for entrance motion.
+ */
+@theme {
+  --color-*: initial;
+  --color-canvas: #faf6ef;
+  --color-surface: #fffdf9;
+  --color-surface-raised: #ffffff;
+  --color-line: #8a7f6e;
+  --color-ink: #231f1a;
+  --color-ink-muted: #5b5247;
+  --color-accent: #1f5e57;
+  --color-accent-ink: #ffffff;
+  --color-accent-soft: #dcebe6;
+  --color-blocker: #b3361f;
+  --color-blocker-ink: #7a1f10;
+  --color-blocker-soft: #fbe3dc;
+  --color-helping: #2f6b3a;
+  --color-helping-soft: #dfefe0;
+  --color-focus: #1b4fd6;
+  --color-mood-1: #e9b8a6;
+  --color-mood-2: #f1d3a0;
+  --color-mood-3: #efe4a8;
+  --color-mood-4: #bfddb0;
+  --color-mood-5: #8fcdb8;
+
+  --font-sans: "Public Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 1rem;
+  --radius-control: 0.625rem;
+
+  --shadow-card: 0 1px 2px rgb(35 31 26 / 0.06), 0 4px 14px rgb(35 31 26 / 0.06);
+  --shadow-raised: 0 2px 4px rgb(35 31 26 / 0.08), 0 12px 32px rgb(35 31 26 / 0.12);
+
+  --ease-entrance: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-accent-soft);
+    color: var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
