@@ -55,6 +55,9 @@ test('standup mode navigates, shows a timer and restores focus', async ({ page }
   const dialog = page.getByRole('dialog', { name: 'Standup mode' })
   await expect(dialog.getByText(/^Person 1 of \d+$/)).toBeVisible()
   await expect(dialog.getByText(/\d+:\d{2}/)).toBeVisible()
+  // Let the slide-in finish so axe measures settled colors, not a mid-fade blend.
+  const slide = dialog.getByRole('heading', { level: 2 }).locator('..')
+  await expect.poll(() => slide.evaluate((el) => getComputedStyle(el).opacity)).toBe('1')
   await expectNoSevere(page)
   await page.keyboard.press('ArrowRight')
   await expect(dialog.getByText(/^Person 2 of \d+$/)).toBeVisible()
